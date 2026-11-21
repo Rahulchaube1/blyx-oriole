@@ -1,0 +1,52 @@
+use releasewindow;
+use reviewquorum;
+
+fn oriole_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn oriole_counts(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value >= 0.0 && value <= 9007199254740991.0 && value % 1.0 == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn oriole_compute(now: f64, opens: f64, closes: f64, reviewers: vector, required: f64) -> vector {
+    let window = releasewindow_locate(now, opens, closes);
+    let votes = reviewquorum_tally(reviewers, required);
+    if len(window) == 0 || len(votes) == 0 {
+        return [];
+    }
+    let mut publish = 0;
+    if at(window, 0) == 1.0 && at(votes, 1) == 0.0 {
+        publish = 1;
+    }
+    [publish, at(window, 0), at(votes, 1), at(window, 1)]
+}
+
+// Decide whether a scheduled revision can go live after independent review.
+// Returns [publish now, lifecycle phase, approvals missing, ticks to next transition]. The caller supplies the clock and persists the revision.
+pub fn oriole_decide(now: f64, opens: f64, closes: f64, reviewers: vector, required: f64) -> vector {
+    if !(now >= -9007199254740991.0 && now <= 9007199254740991.0 && now % 1.0 == 0.0) { return []; }
+    if !(opens >= -9007199254740991.0 && opens <= 9007199254740991.0 && opens % 1.0 == 0.0) { return []; }
+    if !(closes >= -9007199254740991.0 && closes <= 9007199254740991.0 && closes % 1.0 == 0.0) { return []; }
+    if !oriole_counts(reviewers) { return []; }
+    if !(required >= 1.0 && required <= 9007199254740991.0 && required % 1.0 == 0.0) { return []; }
+    let result = oriole_compute(now, opens, closes, reviewers, required);
+    if !oriole_finite(result) { return []; }
+    result
+}

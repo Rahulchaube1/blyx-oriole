@@ -1,0 +1,32 @@
+use std::cli;
+use console;
+use oriole;
+
+fn main() {
+    let argv = cli_args();
+    let count = args_len(argv);
+    if count == 1 && args_at(argv, 0) == "--help" {
+        println!("Decide whether a scheduled revision can go live after independent review.");
+        println!("Usage: oriole now opens closes reviewers required");
+        println!("Vector arguments are comma-separated; use [] for an empty vector.");
+        return;
+    }
+    let mut result = [];
+    if count == 0 {
+        result = oriole_decide(12.0, 10.0, 20.0, [4, 4, 8], 2.0);
+    } else {
+        if count != 5 { stderr_line("Wrong argument count. Use --help."); process_exit(2); }
+        let now = console_value(args_at(argv, 0));
+        let opens = console_value(args_at(argv, 1));
+        let closes = console_value(args_at(argv, 2));
+        let reviewers = console_vector(args_at(argv, 3));
+        let required = console_value(args_at(argv, 4));
+        result = oriole_decide(now, opens, closes, reviewers, required);
+    }
+    if len(result) == 0 { stderr_line("Invalid input for Oriole. See the package input contract."); process_exit(1); }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

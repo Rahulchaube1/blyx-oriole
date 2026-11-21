@@ -1,0 +1,16 @@
+use oriole;
+
+fn main() {
+    let now = 12.0;
+    let opens = 10.0;
+    let closes = 20.0;
+    let reviewers = [4, 4, 8];
+    let required = 2.0;
+    let result = oriole_decide(now, opens, closes, reviewers, required);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
