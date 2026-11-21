@@ -1,0 +1,57 @@
+{
+  "name": "blyx-oriole",
+  "displayName": "Blyx Oriole",
+  "description": "Decide whether a scheduled revision can go live after independent review.",
+  "version": "0.1.0",
+  "publisher": "RahulChaube",
+  "license": "(MIT OR Apache-2.0)",
+  "icon": "logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "blyx",
+    "oriole",
+    "framework"
+  ],
+  "homepage": "https://www.blyx-lang.space/packages/oriole",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-oriole.git",
+    "directory": "editor"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahulchaube1/blyx-oriole/issues"
+  },
+  "extensionDependencies": [
+    "RahulChaube.blyx-language"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets/framework.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "oriole.start",
+        "title": "Get started with Oriole",
+        "description": "Decide whether a scheduled revision can go live after independent review.",
+        "steps": [
+          {
+            "id": "run",
+            "title": "Run the Oriole example",
+            "description": "Create an empty .blyx file, insert blyx-oriole-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/oriole)",
+            "media": {
+              "markdown": "walkthrough.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
