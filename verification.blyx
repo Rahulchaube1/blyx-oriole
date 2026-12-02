@@ -1,0 +1,42 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use oriole;
+
+fn oriole_verification_matches(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let limit = 0.000000001 + 0.000000001 * at(expected, i) * at(expected, i) / (1.0 + at(expected, i) * at(expected, i));
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+
+pub fn oriole_verify_install() -> i64 {
+    let infinity = 1.0e300 * 1.0e300;
+    if !(oriole_verification_matches(oriole_decide(12.0, 10.0, 20.0, [4, 4, 8], 2.0), [1, 1, 0, 8])) { return 1; }
+    if !(oriole_verification_matches(oriole_decide(12.0, 10.0, 20.0, [4, 4], 2.0), [0, 1, 1, 8])) { return 2; }
+    if !(oriole_verification_matches(oriole_decide(20.0, 10.0, 20.0, [4, 8], 2.0), [0, 2, 0, 0])) { return 3; }
+    if !(oriole_verification_matches(oriole_decide(5.0, 6.0, 5.0, [], 1.0), [])) { return 4; }
+    if !(oriole_verification_matches(oriole_decide(infinity, 10.0, 20.0, [4, 4, 8], 2.0), [])) { return 5; }
+    if !(oriole_verification_matches(oriole_decide(12.0, infinity, 20.0, [4, 4, 8], 2.0), [])) { return 6; }
+    if !(oriole_verification_matches(oriole_decide(12.0, 10.0, infinity, [4, 4, 8], 2.0), [])) { return 7; }
+    if !(oriole_verification_matches(oriole_decide(12.0, 10.0, 20.0, [infinity], 2.0), [])) { return 8; }
+    if !(oriole_verification_matches(oriole_decide(12.0, 10.0, 20.0, [4, 4, 8], infinity), [])) { return 9; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn oriole_check_name(code: i64) -> str {
+    if code == 1 { return "oriole_decide(12.0, 10.0, 20.0, [4, 4, 8], 2.0) should match [1, 1, 0, 8]"; }
+    if code == 2 { return "oriole_decide(12.0, 10.0, 20.0, [4, 4], 2.0) should match [0, 1, 1, 8]"; }
+    if code == 3 { return "oriole_decide(20.0, 10.0, 20.0, [4, 8], 2.0) should match [0, 2, 0, 0]"; }
+    if code == 4 { return "oriole_decide(5.0, 6.0, 5.0, [], 1.0) should match []"; }
+    if code == 5 { return "oriole_decide(infinity, 10.0, 20.0, [4, 4, 8], 2.0) should match []"; }
+    if code == 6 { return "oriole_decide(12.0, infinity, 20.0, [4, 4, 8], 2.0) should match []"; }
+    if code == 7 { return "oriole_decide(12.0, 10.0, infinity, [4, 4, 8], 2.0) should match []"; }
+    if code == 8 { return "oriole_decide(12.0, 10.0, 20.0, [infinity], 2.0) should match []"; }
+    if code == 9 { return "oriole_decide(12.0, 10.0, 20.0, [4, 4, 8], infinity) should match []"; }
+    ""
+}
