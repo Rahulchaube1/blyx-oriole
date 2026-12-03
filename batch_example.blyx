@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(oriole_batch_header());
+    println!(oriole_batch_record("12.0\t10.0\t20.0\t4,4,8\t2.0"));
+    println!(oriole_batch_record("12.0\t10.0\t20.0\t4,4\t2.0"));
+}
