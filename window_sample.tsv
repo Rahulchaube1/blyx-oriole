@@ -1,0 +1,3 @@
+trace_id	required	reviewers	closes	opens	now
+request-42	2.0	4,4,8	20.0	10.0	12.0
+request-42	2.0	4,4	20.0	10.0	12.0
